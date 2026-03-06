@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'node20' // Doit correspondre au nom donné dans Jenkins > Tools
+    }
+
+    stages {
+        stage('Nettoyage et Installation') {
+            steps {
+                echo 'Installation des dépendances...'
+                bat 'npm install' 
+            }
+        }
+
+        stage('Build & Simulation Test') {
+            steps {
+                echo 'Vérification du code...'
+                bat 'node -v'
+                bat 'npm -v'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Bravo, le build est réussi !'
+        }
+    }
+}
