@@ -14,9 +14,11 @@ app.get('/divide/:a/:b', (req, res) => {
     const res_div = parseInt(req.params.a) / parseInt(req.params.b);
     res.status(200).json({ result: res_div });
 });
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Calculatrice démarrée sur http://localhost:${port}`);
+    });
+}
 
-app.listen(port, () => {
-    console.log(`Calculatrice démarrée sur http://localhost:${port}`);
-});
+module.exports = app;
 
-module.exports = app; // Utile pour les tests plus tard
